@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block body %}
+    <h2>Histórico de Saídas</h2>
+    <a href="{% url 'home' %}" class="btn btn-secondary mb-3">Voltar</a>
+
+    <table class="table table-bordered table-striped bg-white">
+        <thead class="table-dark">
+            <tr>
+                <th>Placa</th>
+                <th>Entrada</th>
+                <th>Saída</th>
+                <th>Valor Pago</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for mov in movimentos %}
+            <tr>
+                <td>{{ mov.veiculo.placa }}</td>
+                <td>{{ mov.data_entrada|date:"d/m/Y H:i" }}</td>
+                <td>{{ mov.data_saida|date:"d/m/Y H:i" }}</td>
+                <td class="text-success fw-bold">R$ {{ mov.valor_pago }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="4" class="text-center">Nenhum histórico encontrado.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

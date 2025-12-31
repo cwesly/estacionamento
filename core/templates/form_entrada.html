@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block body %}
+    <h2>Registrar Entrada</h2>
+    <form method="POST">
+        {% csrf_token %}
+        <div class="mb-3">
+            <label>Selecione o Veículo:</label>
+            <select name="veiculo" class="form-control" required>
+                {% for v in veiculos %}
+                    <option value="{{ v.id }}">{{ v.modelo }} - {{ v.placa }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <button type="submit" class="btn btn-success">Registrar Entrada</button>
+        <a href="{% url 'home' %}" class="btn btn-secondary">Cancelar</a>
+    </form>
+{% endblock %}

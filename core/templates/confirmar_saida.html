@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block body %}
+<div class="container mt-5">
+    <div class="card">
+        <div class="card-header bg-danger text-white">
+            Confirmar Saída e Pagamento
+        </div>
+        <div class="card-body">
+            <h5 class="card-title">Veículo: {{ movimento.veiculo.modelo }} - {{ movimento.veiculo.placa }}</h5>
+            <p class="card-text">
+                <strong>Entrada:</strong> {{ movimento.data_entrada|date:"d/m/Y H:i" }} <br>
+                <strong>Saída (Agora):</strong> {% now "d/m/Y H:i" %}
+            </p>
+
+            <form method="POST">
+                {% csrf_token %}
+                <div class="mb-3">
+                    <label for="valor_hora" class="form-label">Valor da Hora (R$):</label>
+                    <input type="number" step="0.01" name="valor_hora" id="valor_hora" class="form-control" value="5.00" placeholder="Digite o valor da hora">
+                    <div class="form-text">Se deixar em branco, será considerado R$ 5,00.</div>
+                </div>
+
+                <button type="submit" class="btn btn-success">Confirmar Pagamento</button>
+                <a href="{% url 'home' %}" class="btn btn-secondary">Cancelar</a>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

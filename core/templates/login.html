@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block body %}
+<div class="row justify-content-center">
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">Login</div>
+            <div class="card-body">
+                {% if status == '1' %}
+                    <div class="alert alert-danger">E-mail ou senha inválido</div>
+                {% endif %}
+                {% if status == '2' %}
+                    <div class="alert alert-warning">Faça login antes de acessar o sistema!</div>
+                {% endif %}
+
+                <form method="POST" action="{% url 'valida_login' %}">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label>Email:</label>
+                        <input type="email" name="email" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label>Senha:</label>
+                        <input type="password" name="senha" class="form-control" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Entrar</button>
+                    <div class="mt-2 text-center">
+                        <a href="{% url 'cadastro_usuario' %}">Cadastrar-se</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block body %}
+    <h2>Novo Veículo</h2>
+    <form method="POST">
+        {% csrf_token %}
+        <div class="mb-3">
+            <label>Placa:</label>
+            <input type="text" name="placa" class="form-control" required maxlength="7" style="text-transform: uppercase;">
+        </div>
+        <div class="mb-3">
+            <label>Modelo:</label>
+            <input type="text" name="modelo" class="form-control" required>
+        </div>
+        <div class="mb-3">
+            <label>Marca:</label>
+            <input type="text" name="marca" class="form-control" required>
+        </div>
+        <button type="submit" class="btn btn-success">Salvar</button>
+        <a href="{% url 'home' %}" class="btn btn-secondary">Cancelar</a>
+    </form>
+{% endblock %}

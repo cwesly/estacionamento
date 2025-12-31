@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block body %}
+    <div class="d-flex justify-content-between mb-3">
+        <h2>Veículos Estacionados</h2>
+        <div>
+            <a href="{% url 'cadastrar_veiculo' %}" class="btn btn-secondary">Novo Veículo</a>
+            <a href="{% url 'cadastrar_entrada' %}" class="btn btn-success">Registrar Entrada</a>
+        </div>
+    </div>
+
+    <table class="table table-striped card">
+        <thead>
+            <tr>
+                <th>Placa</th>
+                <th>Modelo</th>
+                <th>Entrada</th>
+                <th>Ação</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for mov in movimentos %}
+            <tr>
+                <td>{{ mov.veiculo.placa }}</td>
+                <td>{{ mov.veiculo.modelo }}</td>
+                <td>{{ mov.data_entrada|date:"d/m H:i" }}</td>
+                <td>
+                    <a href="{% url 'fechar_saida' mov.id %}" class="btn btn-sm btn-danger">Registrar Saída</a>
+                    <a href="{% url 'deletar_movimento' mov.id %}" class="btn btn-sm btn-outline-dark" onclick="return confirm('Tem certeza?')">X</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="4" class="text-center">Nenhum veículo estacionado.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}
